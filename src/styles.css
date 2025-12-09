@@ -1,0 +1,83 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap');
+
+:root {
+    --bg-color: #ffe6f2;
+    --primary-pink: #ff85c0;
+    --secondary-pink: #ffb3d9;
+    --dark-pink: #d63384;
+    --accent-gold: #ffd700;
+    --text-color: #5c2331;
+}
+
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    /* Prevent scrollbars during animations */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Animations included in components usually, but global utilities here */
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.party-container {
+    text-align: center;
+    z-index: 10;
+    /* Above flowers */
+    position: relative;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 40px;
+}

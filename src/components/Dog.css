@@ -1,0 +1,298 @@
+.dog-container {
+    position: fixed;
+    bottom: 20px;
+    left: -100px;
+    z-index: 20;
+    /* Complex sequence: Run in, jump around, run out */
+    animation: playfulSequence 30s linear infinite;
+}
+
+.dog {
+    position: relative;
+    width: 70px;
+    height: 50px;
+    /* Add a constant bouncy hop to the gait */
+    animation: hop 0.4s infinite alternate ease-in-out;
+}
+
+/* Head */
+.head {
+    position: absolute;
+    top: -25px;
+    left: 45px;
+    width: 42px;
+    height: 38px;
+    background-color: white;
+    border-radius: 45%;
+    z-index: 2;
+    box-shadow: 0 0 5px #eee;
+}
+
+/* Ear - Natural Position */
+.ear {
+    position: absolute;
+    top: 5px;
+    left: -2px;
+    /* Moved back so it doesn't cover face */
+    width: 16px;
+    height: 32px;
+    /* Long Maltese ear */
+    background-color: white;
+    border-radius: 20px 20px 40% 40%;
+    border: 1px solid #f0f0f0;
+    transform-origin: top center;
+    /* The ear should flap as he hops */
+    animation: earFlap 0.4s infinite alternate ease-in-out;
+    z-index: 4;
+    /* On top of head, but positioned back */
+}
+
+/* Facial features need to be clear */
+.eye {
+    position: absolute;
+    top: 14px;
+    width: 5px;
+    height: 5px;
+    background-color: #222;
+    border-radius: 50%;
+    z-index: 5;
+    /* Ensure above everything */
+    animation: blink 4s infinite;
+}
+
+.eye.left {
+    left: 15px;
+}
+
+/* Adjusted positions */
+.eye.right {
+    left: 28px;
+}
+
+.nose {
+    position: absolute;
+    top: 22px;
+    left: 32px;
+    /* Tip of muzzle */
+    width: 6px;
+    height: 5px;
+    background-color: black;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+/* Body */
+.body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 40px;
+    background-color: white;
+    border-radius: 25px;
+    z-index: 1;
+}
+
+/* Tail */
+.tail {
+    position: absolute;
+    top: -15px;
+    left: -5px;
+    width: 30px;
+    height: 40px;
+    background-color: white;
+    border-radius: 50%;
+    /* Very fluffy cloud tail */
+    transform: rotate(-10deg);
+    transform-origin: bottom left;
+    animation: wag 0.3s infinite alternate;
+}
+
+/* Legs */
+.leg {
+    position: absolute;
+    bottom: -8px;
+    width: 10px;
+    height: 20px;
+    background-color: white;
+    border-radius: 5px;
+    border: 1px solid #f8f8f8;
+}
+
+.front-left {
+    left: 40px;
+    animation: runFront 0.4s infinite;
+}
+
+.front-right {
+    left: 48px;
+    animation: runFront 0.4s infinite 0.2s;
+}
+
+.back-left {
+    left: 5px;
+    animation: runBack 0.4s infinite;
+}
+
+.back-right {
+    left: 13px;
+    animation: runBack 0.4s infinite 0.2s;
+}
+
+/* Global Movement Sequence */
+@keyframes playfulSequence {
+    0% {
+        transform: scaleX(1);
+        left: -150px;
+    }
+
+    /* Run to middle */
+    30% {
+        transform: scaleX(1);
+        left: 40%;
+    }
+
+    /* Stop and Jump */
+    35% {
+        transform: scaleX(1) translateY(0);
+        left: 45%;
+    }
+
+    36% {
+        transform: scaleX(1) translateY(-40px);
+        left: 45%;
+    }
+
+    /* Big Jump */
+    37% {
+        transform: scaleX(1) translateY(0);
+        left: 45%;
+    }
+
+    38% {
+        transform: scaleX(1) translateY(-20px);
+        left: 45%;
+    }
+
+    /* Small Jump */
+    39% {
+        transform: scaleX(1) translateY(0);
+        left: 45%;
+    }
+
+    /* Spin/Excitement */
+    42% {
+        transform: scaleX(1);
+        left: 45%;
+    }
+
+    43% {
+        transform: scaleX(-1);
+        left: 45%;
+    }
+
+    44% {
+        transform: scaleX(1);
+        left: 45%;
+    }
+
+    /* Run away */
+    45% {
+        transform: scaleX(1);
+        left: 45%;
+    }
+
+    60% {
+        transform: scaleX(1);
+        left: 110%;
+    }
+
+    /* Return trip */
+    61% {
+        transform: scaleX(-1);
+        left: 110%;
+    }
+
+    90% {
+        transform: scaleX(-1);
+        left: -150px;
+    }
+
+    100% {
+        transform: scaleX(1);
+        left: -150px;
+    }
+}
+
+/* Local Hopping Gait */
+@keyframes hop {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes earFlap {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes wag {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+/* Faster leg movement matching the hop */
+@keyframes runFront {
+    0% {
+        transform: rotate(20deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(-40deg) translateY(-5px);
+    }
+
+    100% {
+        transform: rotate(20deg) translateY(0);
+    }
+}
+
+@keyframes runBack {
+    0% {
+        transform: rotate(-20deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(40deg) translateY(-5px);
+    }
+
+    100% {
+        transform: rotate(-20deg) translateY(0);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    96%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    98% {
+        transform: scaleY(0.1);
+    }
+}

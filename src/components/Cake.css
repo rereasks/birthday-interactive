@@ -1,0 +1,127 @@
+.cake-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    cursor: pointer;
+}
+
+.cake {
+    position: relative;
+    width: 250px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: -25px;
+    width: 300px;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 5px;
+}
+
+.layer {
+    position: absolute;
+    left: 0;
+    width: 250px;
+    background-color: #ffcce6;
+    /* Light pink sponge */
+    border-radius: 10px;
+}
+
+.layer-bottom {
+    bottom: 10px;
+    height: 50px;
+    background-color: #ff99cc;
+}
+
+.layer-middle {
+    bottom: 60px;
+    height: 50px;
+    background-color: #ffb3d9;
+}
+
+.layer-top {
+    bottom: 110px;
+    height: 50px;
+    background-color: #ffcce6;
+}
+
+.icing {
+    position: absolute;
+    bottom: 160px;
+    left: 0;
+    width: 250px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 10px 10px 0 0;
+}
+
+.icing::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: radial-gradient(circle, white 8px, transparent 10px);
+    background-size: 20px 20px;
+    background-position: 0 -10px;
+}
+
+.candles {
+    position: absolute;
+    bottom: 180px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.candle {
+    width: 15px;
+    height: 40px;
+    background: repeating-linear-gradient(45deg, #ffd700, #ffd700 5px, #fffff0 5px, #fffff0 10px);
+    border-radius: 2px;
+    position: relative;
+}
+
+.flame {
+    width: 15px;
+    height: 25px;
+    background: radial-gradient(circle at 50% 80%, #ffeb3b, #ff9800);
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -25px;
+    left: 0;
+    animation: flicker 0.5s infinite alternate;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease-out, opacity 0.3s;
+}
+
+.flame.out {
+    transform: scale(0);
+    opacity: 0;
+}
+
+@keyframes flicker {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.1) rotate(2deg);
+    }
+}
+
+.instruction-text,
+.wish-text {
+    font-size: 1.5rem;
+    color: #d63384;
+    margin-top: 10px;
+    animation: bounce 2s infinite;
+}
